@@ -19,13 +19,28 @@
     if (!reduce) {
       var shift = Math.max(0, Math.min(1, y / h));
       root.style.setProperty("--shift", shift.toFixed(4));
+      if (hero) {
+        var travel = hero.offsetHeight - h;
+        var act = travel > 0 ? Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / travel)) : 1;
+        hero.style.setProperty("--act", act.toFixed(4));
+        hero.classList.toggle("is-landed", act > 0.78);
+        var no = document.getElementById("film-no");
+        if (no) no.textContent = act < 0.28 ? "01" : act < 0.64 ? "02" : "03";
+      }
+      document.querySelectorAll("[data-scene]").forEach(function (el) {
+        var top = el.getBoundingClientRect().top;
+        var scene = (h - top) / (h * 0.75);
+        el.style.setProperty("--scene", String(Math.max(0, Math.min(1, scene))));
+      });
       if (games) {
         var rect = games.getBoundingClientRect();
         var center = rect.top + rect.height / 2 - h / 2;
         games.style.setProperty("--fy", String(Math.round(center * -0.08)));
       }
+    } else if (hero) {
+      hero.style.setProperty("--act", "1");
+      hero.classList.add("is-landed");
     }
-    if (hero && reduce) root.style.setProperty("--shift", "0");
   }
 
   function onScroll() {
