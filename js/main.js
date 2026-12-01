@@ -141,6 +141,123 @@
     });
   }
 
+  function shuffle(list) {
+    var a = list.slice();
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function command(frame, func, args) {
+    if (!frame || !frame.contentWindow) return;
+    frame.contentWindow.postMessage(JSON.stringify({
+      event: "command",
+      func: func,
+      args: args || []
+    }), "*");
+  }
+
+  function mountYoutube(card, stage, key) {
+    var ids = shuffle((card.getAttribute("data-clips") || "").split(",").map(function (s) {
+      return s.trim();
+    }).filter(Boolean));
+    if (!ids.length) return null;
+    var src = "https://www.youtube-nocookie.com/embed/" + ids[0]
+      + "?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&loop=1"
+      + "&playlist=" + ids.join(",")
+      + "&vq=hd1080&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1";
+    var frame = document.createElement("iframe");
+    frame.src = src;
+    frame.title = "Jogada em segundo plano, sem som";
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
+    frame.setAttribute("data-for", key);
+    frame.allow = "autoplay; encrypted-media";
+    stage.appendChild(frame);
+    var kick = function () {
+      command(frame, "mute");
+      command(frame, "setPlaybackQuality", ["hd1080"]);
+      if (frame.classList.contains("is-on")) command(frame, "playVideo");
+    };
+    frame.addEventListener("load", function () {
+      kick();
+      window.setTimeout(kick, 700);
+    });
+    return frame;
+  }
+
+  function mountReel(card) {
+    var stage = document.querySelector("#jogos .reel-bg");
+    if (!stage) return null;
+    var file = card.hasAttribute("data-fallback") ? "" : (card.getAttribute("data-file") || "");
+    var key = file || card.getAttribute("data-clips") || "";
+    var node = stage.querySelector('[data-for="' + key + '"]');
+    if (node) return node;
+    if (!file) return mountYoutube(card, stage, key);
+    var video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.setAttribute("data-for", key);
+    video.setAttribute("aria-hidden", "true");
+    video.src = file;
+    stage.appendChild(video);
+    video.addEventListener("error", function () {
+      var wasOn = video.classList.contains("is-on");
+      card.setAttribute("data-fallback", "");
+      video.remove();
+      var frame = mountYoutube(card, stage, card.getAttribute("data-clips") || key);
+      if (!wasOn || !frame) return;
+      frame.classList.add("is-on");
+      command(frame, "mute");
+      command(frame, "setPlaybackQuality", ["hd1080"]);
+      command(frame, "playVideo");
+    });
+    return video;
+  }
+
+  function showReel(card) {
+    var stage = document.querySelector("#jogos .reel-bg");
+    if (!stage || !card) return;
+    var node = mountReel(card);
+    stage.querySelectorAll("video, iframe").forEach(function (other) {
+      var on = other === node;
+      other.classList.toggle("is-on", on);
+      if (other.tagName === "VIDEO") {
+        other.muted = true;
+        if (on) {
+          var pending = other.play();
+          if (pending && pending.catch) pending.catch(function () {});
+        } else {
+          other.pause();
+        }
+      } else {
+        command(other, "mute");
+        if (on) command(other, "setPlaybackQuality", ["hd1080"]);
+        command(other, on ? "playVideo" : "pauseVideo");
+      }
+    });
+    document.querySelectorAll("#jogos .game").forEach(function (other) {
+      other.classList.toggle("is-current", other === card);
+    });
+  }
+
+  var homeReel = document.querySelector("#jogos .game[data-keep]");
+  if (homeReel) showReel(homeReel);
+  document.querySelectorAll("#jogos .game[data-clips]").forEach(function (card) {
+    card.addEventListener("pointerenter", function () { showReel(card); });
+  });
+  var bento = document.querySelector("#jogos .bento");
+  if (bento && homeReel) {
+    bento.addEventListener("pointerleave", function () { showReel(homeReel); });
+  }
+
   document.querySelectorAll(".screen-video").forEach(function (frame) {
     var src = frame.getAttribute("data-src");
     if (!src) return;

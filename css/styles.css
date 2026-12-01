@@ -728,13 +728,58 @@ h1 span { display: inline; }
 }
 
 .game {
+  position: relative;
   min-height: 230px;
   padding: 26px 26px 28px;
-  background: var(--card);
+  background: rgba(12, 12, 16, 0.9);
   border: 1px solid var(--line);
-  transform-style: preserve-3d;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
+
+#jogos.has-reel { isolation: isolate; }
+
+.reel-bg,
+.reel-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reel-bg { z-index: 0; overflow: hidden; }
+
+.reel-shade {
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.62) 0%, rgba(8, 8, 10, 0.4) 38%, rgba(8, 8, 10, 0.68) 100%);
+}
+
+.reel-bg iframe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100% * 16 / 9));
+  height: max(100%, calc(100% * 9 / 16));
+  border: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.45s ease;
+}
+
+.reel-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.reel-bg video.is-on,
+.reel-bg iframe.is-on { opacity: 1; }
+
+#jogos .watermark,
+#jogos .wrap { position: relative; z-index: 2; }
 
 .game.is-main {
   background:
@@ -742,7 +787,8 @@ h1 span { display: inline; }
     var(--card);
 }
 
-.game:hover { border-color: rgba(225, 6, 0, 0.75); }
+.game:hover,
+#jogos .game.is-current { border-color: rgba(225, 6, 0, 0.75); }
 
 .idx {
   margin: 0;
@@ -1268,14 +1314,10 @@ h1 span { display: inline; }
   transform: translate3d(0, calc((1 - var(--scene, 1)) * 80px), 0);
 }
 
-.js [data-scene] .bento .game:nth-child(odd) {
-  opacity: calc(0.2 + var(--scene, 1) * 0.8);
-  transform: translate3d(calc((1 - var(--scene, 1)) * -140px), calc((1 - var(--scene, 1)) * 36px), 0);
-}
-
+.js [data-scene] .bento .game:nth-child(odd),
 .js [data-scene] .bento .game:nth-child(even) {
-  opacity: calc(0.2 + var(--scene, 1) * 0.8);
-  transform: translate3d(calc((1 - var(--scene, 1)) * 140px), calc((1 - var(--scene, 1)) * 36px), 0);
+  opacity: 1;
+  transform: none;
 }
 
 .js [data-scene] .art-banner img,

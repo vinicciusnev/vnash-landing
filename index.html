@@ -9,7 +9,7 @@
   <title>VNASH — Streamer</title>
   <meta name="description" content="VNASH. Lives de Valorant, CS2 e FPS, com jogos divertidos no meio. Twitch, Kick, Discord, YouTube, TikTok e Instagram.">
   <meta property="og:title" content="VNASH — Streamer">
-  <meta property="og:description" content="Valorant e CS2 no centro da live. Twitch, Kick e os canais do YouTube.">
+  <meta property="og:description" content="Valorant e CS2 na frente da live. Twitch, Kick e os canais do YouTube.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="assets/youtube-banner.jpg">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=5">
   <link rel="preload" as="image" href="assets/perfil.png">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
@@ -116,7 +116,7 @@
             <img src="assets/perfil.png" width="500" height="500" alt="">
             <figcaption><span>VNASH</span><span>FPS</span></figcaption>
           </figure>
-          <p class="shot-line">FPS<br>no centro.</p>
+          <p class="shot-line">FPS<br>na frente.</p>
         </article>
 
         <article class="shot shot-3">
@@ -125,7 +125,7 @@
               <div class="hero-in">
                 <p class="kicker"><i></i> Streamer</p>
                 <h1 aria-label="VNASH">V<span>N</span><span class="hot">A</span><span>S</span><span>H</span></h1>
-                <p class="lede">Valorant e CS2 no centro. Outros FPS e jogos divertidos quando a live pede variação.</p>
+                <p class="lede">Valorant e CS2 na frente. Outros FPS e jogos divertidos quando a live pede variação.</p>
                 <div class="cta-row">
                   <a class="btn btn-red" href="https://www.twitch.tv/vvvnash" target="_blank" rel="me noopener noreferrer">Entrar na Twitch</a>
                   <a class="btn btn-ghost" href="#setup">Ver o setup</a>
@@ -174,7 +174,7 @@
             <span class="section-no">02</span>
             <div>
               <p class="kicker">Sobre</p>
-              <h2>FPS no centro.</h2>
+              <h2>FPS na frente.</h2>
             </div>
           </div>
           <p class="prose">Valorant e Counter-Strike 2 puxam a programação: posicionamento, mira e leitura de rodada. Entre um mapa e outro entra jogo divertido, no ritmo de quem está assistindo. A live segue com a mesma cara: direta e em FPS.</p>
@@ -196,7 +196,9 @@
       </div>
     </section>
 
-    <section class="block band" id="jogos" data-scene>
+    <section class="block band has-reel" id="jogos" data-scene>
+      <div class="reel-bg" aria-hidden="true"></div>
+      <div class="reel-shade" aria-hidden="true"></div>
       <p class="watermark" aria-hidden="true">FPS</p>
       <div class="wrap">
         <div class="section-head reveal">
@@ -208,22 +210,22 @@
         </div>
         <p class="prose reveal">O que aparece quando a live abre. FPS na frente, variação depois.</p>
         <div class="bento">
-          <article class="game is-main reveal" data-tilt>
+          <article class="game is-main reveal" data-keep data-file="assets/reels/valorant.mp4" data-clips="2LnFuREmbpk,A-3j_Dxwhi8,c6J3qBT0AXo">
             <p class="idx">Principal</p>
             <h3>Valorant</h3>
             <p>Duelo, ultimate e round decidido no clutch. É o jogo que mais segura a live.</p>
           </article>
-          <article class="game is-main reveal" data-tilt>
+          <article class="game is-main reveal" data-file="assets/reels/cs2.mp4" data-clips="QVctog5F_jY,xBJMU3WYn_I,yf19PE4Yo-Q">
             <p class="idx">Principal</p>
             <h3>Counter-Strike 2</h3>
             <p>Utilidade, spray e retake. Mapa paciente, decisão rápida.</p>
           </article>
-          <article class="game reveal" data-tilt>
+          <article class="game reveal" data-file="assets/reels/fps.mp4" data-clips="KpxdCbNZa3s,T9cw4-kpTU8,Xl42vZSHZo0,mZlB1SXyCGI">
             <p class="idx">Variação</p>
             <h3>Outros FPS</h3>
             <p>A fila segue em tiro. Quando o FPS muda, a live acompanha.</p>
           </article>
-          <article class="game reveal" data-tilt>
+          <article class="game reveal" data-file="assets/reels/party.mp4" data-clips="OEc_O7fG6-E,E4x3ujI_xTA,0m8EAU1ZOpI">
             <p class="idx">Respiro</p>
             <h3>Jogos divertidos</h3>
             <p>Fora do tático, para quebrar o ritmo. A página da live continua a mesma.</p>
@@ -435,6 +437,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
